@@ -298,6 +298,9 @@
          background: #ccff00; color: #000; border: none; font-weight: bold;
          padding: 6px 16px; border-radius: 12px; font-size: 12px; cursor: pointer;
      }
+     .task-action-btn:disabled {
+         background: #22252c; color: #848e9c; cursor: not-allowed;
+     }
      .task-count-badge {
          background: #22252c; color: #848e9c; font-size: 12px;
          padding: 6px 12px; border-radius: 12px;
@@ -807,7 +810,7 @@
              <div>
                  <div class="task-title">Follow channel</div>
                  <div class="task-reward">
-                     <div class="coin-circle mxt-bg"><img src="https://i.postimg.cc/VL6JGm4B/20260526-224523.png" alt="M" class="avatar-img"></div> +0.40
+                     <div class="coin-circle mxt-bg"><img src="https://i.postimg.cc/VL6JGm4B/20260526-224523.png" alt="M" class="avatar-img"></div> +0.40 MXT
                  </div>
                  <div class="task-sub-info">Follow channel</div>
              </div>
@@ -818,11 +821,11 @@
              <div>
                  <div class="task-title">Invite 3 valid users</div>
                  <div class="task-reward">
-                     <div class="coin-circle mxt-bg"><img src="https://i.postimg.cc/VL6JGm4B/20260526-224523.png" alt="M" class="avatar-img"></div> +10
+                     <div class="coin-circle mxt-bg"><img src="https://i.postimg.cc/VL6JGm4B/20260526-224523.png" alt="M" class="avatar-img"></div> +10 MXT
                  </div>
                  <div class="task-sub-info">Invite 3 valid users</div>
              </div>
-             <div class="task-count-badge">0 / 1</div>
+             <button class="task-action-btn" id="claim-task-3ref" onclick="claimThreeRefTask()">Claim</button>
          </div>
      </div>
  </div>
@@ -990,6 +993,66 @@
          </div>
 
          <button class="team-big-share-btn" onclick="shareWithFriends()">Share with friends</button>
+
+         <div class="tasks-header" style="margin-top: 25px;">Referral Milestones</div>
+         <div class="tasks-box-panel" style="margin-bottom: 10px; background: #111317;">
+             
+             <div class="task-row-item">
+                 <div>
+                     <div class="task-title">Invite 10 Users</div>
+                     <div class="task-reward">
+                         <div class="coin-circle mxt-bg"><img src="https://i.postimg.cc/VL6JGm4B/20260526-224523.png" alt="M" class="avatar-img"></div> +500 MXT
+                     </div>
+                     <div class="task-sub-info">Reward adds to Brokerage Wallet</div>
+                 </div>
+                 <button class="task-action-btn" id="milestone-btn-10" onclick="claimMilestone(10, 500)">Claim</button>
+             </div>
+
+             <div class="task-row-item">
+                 <div>
+                     <div class="task-title">Invite 20 Users</div>
+                     <div class="task-reward">
+                         <div class="coin-circle mxt-bg"><img src="https://i.postimg.cc/VL6JGm4B/20260526-224523.png" alt="M" class="avatar-img"></div> +1000 MXT
+                     </div>
+                     <div class="task-sub-info">Reward adds to Brokerage Wallet</div>
+                 </div>
+                 <button class="task-action-btn" id="milestone-btn-20" onclick="claimMilestone(20, 1000)">Claim</button>
+             </div>
+
+             <div class="task-row-item">
+                 <div>
+                     <div class="task-title">Invite 40 Users</div>
+                     <div class="task-reward">
+                         <div class="coin-circle mxt-bg"><img src="https://i.postimg.cc/VL6JGm4B/20260526-224523.png" alt="M" class="avatar-img"></div> +2000 MXT
+                     </div>
+                     <div class="task-sub-info">Reward adds to Brokerage Wallet</div>
+                 </div>
+                 <button class="task-action-btn" id="milestone-btn-40" onclick="claimMilestone(40, 2000)">Claim</button>
+             </div>
+
+             <div class="task-row-item">
+                 <div>
+                     <div class="task-title">Invite 80 Users</div>
+                     <div class="task-reward">
+                         <div class="coin-circle mxt-bg"><img src="https://i.postimg.cc/VL6JGm4B/20260526-224523.png" alt="M" class="avatar-img"></div> +4000 MXT
+                     </div>
+                     <div class="task-sub-info">Reward adds to Brokerage Wallet</div>
+                 </div>
+                 <button class="task-action-btn" id="milestone-btn-80" onclick="claimMilestone(80, 4000)">Claim</button>
+             </div>
+
+             <div class="task-row-item">
+                 <div>
+                     <div class="task-title">Invite 160 Users</div>
+                     <div class="task-reward">
+                         <div class="coin-circle mxt-bg"><img src="https://i.postimg.cc/VL6JGm4B/20260526-224523.png" alt="M" class="avatar-img"></div> +8000 MXT
+                     </div>
+                     <div class="task-sub-info">Reward adds to Brokerage Wallet</div>
+                 </div>
+                 <button class="task-action-btn" id="milestone-btn-160" onclick="claimMilestone(160, 8000)">Claim</button>
+             </div>
+
+         </div>
      </div>
  </div>
 
@@ -1201,13 +1264,13 @@
  <script>
      // --- ফায়ারবেস কনফিগারেশন সেটআপ ---
      const firebaseConfig = {
-         apiKey: "AIzaSyCGbES1Tq97Wt9XBHABo-sj4BrsVzMXDpU",
-         authDomain: "mxtcrypto-mining.firebaseapp.com",
-         databaseURL: "https://mxtcrypto-mining-default-rtdb.firebaseio.com",
-         projectId: "mxtcrypto-mining",
-         storageBucket: "mxtcrypto-mining",
-         messagingSenderId: "257979436539",
-         appId: "1:257979436539:web:e65e81a114f1309f92cf5e"
+          apiKey: "AIzaSyDOp-RPomHYRkOnfaGZaBuOGv-kgEv-KTk",
+          authDomain: "mxtcryptomining.firebaseapp.com",
+          databaseURL: "https://mxtcryptomining-default-rtdb.firebaseio.com",
+          projectId: "mxtcryptomining",
+          storageBucket: "mxtcryptomining.firebasestorage.app",
+          messagingSenderId: "338758148274",
+          appId: "1:338758148274:web:a87bc15fd54990fa87e9ab",
      };
 
      // ফায়ারবেস ইনিশিয়ালাইজ করা
@@ -1224,6 +1287,7 @@
      let userId = "test_user_id"; 
      let userGlobalName = "TestUser";
      let referrerId = null;
+     let totalTeamCount = 0; // গ্লোবাল রেফারেল কাউন্ট হোল্ডার
 
      let appState = {
          walletMxt: 0.0,
@@ -1236,7 +1300,16 @@
          accumulatedPendingToken: 0.0,
          purchasedPlanes: [],
          mxtPriceRate: 0.05,
-         lastSavedTime: Date.now()
+         lastSavedTime: Date.now(),
+         // টাস্ক কমপ্লিশন ট্র্যাকার
+         completedTasks: {
+             task3ref: false,
+             milestone10: false,
+             milestone20: false,
+             milestone40: false,
+             milestone80: false,
+             milestone160: false
+         }
      };
 
      let selectedProduct = { name: '', pricePerUnit: 0, speedPerUnit: 0, dailyOutputStr: '', qty: 1 };
@@ -1292,12 +1365,10 @@
              loadUserDataAndHandleReferral("TestUser");
          }
 
-         // রিয়েল-টাইম ডাটাবেজ লিসেনার চালু করা
          loadGlobalPackages();
          loadSystemSettings();
      }
 
-     // ১. অ্যাডমিন প্যানেল থেকে প্ল্যান লোড করার গ্লোবাল ফাংশন
      function loadGlobalPackages() {
          database.ref('packages').on('value', (snapshot) => {
              const packages = snapshot.val();
@@ -1331,7 +1402,6 @@
          });
      }
 
-     // ৩. অ্যাডমিন প্যানেল থেকে BEP-20 ডিপোজিট অ্যাড্রেস লোড করার ফাংশন
      function loadSystemSettings() {
          database.ref('system_settings/bep20_address').on('value', (snapshot) => {
              let adminAddress = snapshot.val();
@@ -1339,7 +1409,7 @@
              if (adminAddress && depositField) {
                  depositField.innerText = adminAddress;
              } else if(depositField) {
-                 depositField.innerText = "0x71C7656EC7ab88b098defB751B7401B5f6d8976F"; // Default Fallback
+                 depositField.innerText = "0x71C7656EC7ab88b098defB751B7401B5f6d8976F"; 
              }
          });
      }
@@ -1350,6 +1420,9 @@
              
              if (data && data.state) {
                  appState = data.state;
+                 if(!appState.completedTasks) {
+                     appState.completedTasks = { task3ref: false, milestone10: false, milestone20: false, milestone40: false, milestone80: false, milestone160: false };
+                 }
                  
                  if (appState.isMiningActive) {
                      let now = Date.now();
@@ -1387,12 +1460,91 @@
          });
      }
 
+     // ৩ জন ভ্যালিড ইউজার টাস্ক চেক লজিক
+     function claimThreeRefTask() {
+         if(appState.completedTasks.task3ref) {
+             alert("You have already claimed this reward!");
+             return;
+         }
+         if(totalTeamCount >= 3) {
+             appState.walletMxt += 10;
+             appState.completedTasks.task3ref = true;
+             saveUserDataToFirebase();
+             syncDomBalances();
+             updateTaskButtons();
+             alert("Success! +10 MXT added to your balance.");
+         } else {
+             alert(`You need ${3 - totalTeamCount} more referral(s) to claim this!`);
+         }
+     }
+
+     // গ্লোবাল রিওয়ার্ড মাইলস্টোন চেকার ফাংশন (Brokerage Wallet এ যোগ করার জন্য)
+     function claimMilestone(requiredRefs, rewardAmount) {
+         let taskKey = 'milestone' + requiredRefs;
+         if(appState.completedTasks[taskKey]) {
+             alert("You have already claimed this milestone reward!");
+             return;
+         }
+
+         if(totalTeamCount >= requiredRefs) {
+             // টাস্ক মানি সরাসরি Brokerage Wallet এ যোগ হচ্ছে
+             appState.walletUsdt += rewardAmount; 
+             appState.completedTasks[taskKey] = true;
+             saveUserDataToFirebase();
+             syncDomBalances();
+             updateTaskButtons();
+             alert(`Success! +${rewardAmount} MXT bonus credited into your Brokerage Wallet.`);
+         } else {
+             alert(`You need ${requiredRefs - totalTeamCount} more referral(s) to unlock this milestone!`);
+         }
+     }
+
+     // বাটনের স্টেট আপডেট করার মেথড
+     function updateTaskButtons() {
+         // ৩ রিফ চেক
+         let btn3 = document.getElementById('claim-task-3ref');
+         if(btn3) {
+             if(appState.completedTasks.task3ref) {
+                 btn3.innerText = "Completed";
+                 btn3.disabled = true;
+             } else if(totalTeamCount >= 3) {
+                 btn3.innerText = "Claim";
+                 btn3.style.background = "#f3ba2f";
+             } else {
+                 btn3.innerText = `${totalTeamCount}/3`;
+             }
+         }
+
+         // মাইলস্টোন বাটন এরে চেক
+         let milestones = [10, 20, 40, 80, 160];
+         milestones.forEach(ref => {
+             let btn = document.getElementById('milestone-btn-' + ref);
+             let taskKey = 'milestone' + ref;
+             if(btn) {
+                 if(appState.completedTasks[taskKey]) {
+                     btn.innerText = "Claimed";
+                     btn.disabled = true;
+                     btn.style.background = "#22252c";
+                     btn.style.color = "#848e9c";
+                 } else if(totalTeamCount >= ref) {
+                     btn.innerText = "Claim";
+                     btn.style.background = "#ccff00";
+                 } else {
+                     btn.innerText = `${totalTeamCount}/${ref}`;
+                     btn.style.background = "#22252c";
+                     btn.style.color = "#848e9c";
+                 }
+             }
+         });
+     }
+
      function loadTeamData() {
          database.ref('users/' + userId + '/team').on('value', (snapshot) => {
              let teamList = snapshot.val();
-             let count = teamList ? Object.keys(teamList).length : 0;
-             document.getElementById('total-team-count').innerText = count;
-             document.getElementById('lev1-people-count').innerText = "0/" + count;
+             totalTeamCount = teamList ? Object.keys(teamList).length : 0;
+             document.getElementById('total-team-count').innerText = totalTeamCount;
+             document.getElementById('lev1-people-count').innerText = totalTeamCount + "/" + totalTeamCount;
+             updateTaskButtons();
          });
      }
 
@@ -1441,6 +1593,7 @@
              document.getElementById('me-usdt-brokerage-val').innerText = appState.walletUsdt.toFixed(6);
          }
          updateProgressBarAndClock();
+         updateTaskButtons();
      }
 
      setInterval(() => {
@@ -1532,6 +1685,10 @@
          if(clockEl) clockEl.innerText = `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
      }
 
+     function deleteSessionAndBuildClaim() {
+         // Fallback reference safely removed 
+     }
+
      function stopSessionAndBuildClaim() {
          clearInterval(miningSessionTicker);
          appState.isMiningActive = false;
@@ -1592,7 +1749,6 @@
          });
      }
 
-     // ২. রিচার্জ রিকোয়েস্ট সরাসরি Firebase 'recharges' নোডে পুশ করার সিস্টেম
      function submitRechargeRequest() {
          let amount = parseFloat(document.getElementById('recharge-amount-input').value);
          if(isNaN(amount) || amount < 5) {
@@ -1600,7 +1756,6 @@
              return;
          }
          
-         // অ্যাডমিন প্যানেলের জন্য 'recharges' নোডে ডেটা পাঠানো হচ্ছে
          database.ref('recharges/').push({
              userId: userId,
              username: userGlobalName,
@@ -1622,7 +1777,6 @@
          document.getElementById('withdraw-modal').classList.add('open');
      }
 
-     // ২. উইথড্র রিকোয়েস্ট সরাসরি Firebase 'withdrawals' নোডে পুশ করার সিস্টেম
      function submitWithdrawalRequest() {
          let amount = parseFloat(document.getElementById('withdraw-amount-input').value);
          let address = document.getElementById('withdraw-address-input').value.trim();
@@ -1646,7 +1800,6 @@
 
          appState.walletUsdt -= amount;
          
-         // অ্যাডমিন প্যানেলের জন্য 'withdrawals' নোডে ডেটা পাঠানো হচ্ছে
          database.ref('withdrawals/').push({
              userId: userId,
              username: userGlobalName,
@@ -1732,29 +1885,30 @@
      }
 
      function confirmPurchase() {
-         let finalCost = selectedProduct.pricePerUnit * selectedProduct.qty;
-         if (appState.walletUsdt >= finalCost) {
-             appState.walletUsdt -= finalCost;
-             appState.baseHourlySpeed += (selectedProduct.speedPerUnit * selectedProduct.qty);
-             
-             if (!appState.purchasedPlanes) appState.purchasedPlanes = [];
-             
-             appState.purchasedPlanes.push({
-                 name: selectedProduct.name,
-                 qty: selectedProduct.qty,
-                 pricePaid: finalCost.toFixed(2)
-             });
-             
-             closeModal('purchase-modal');
-             alert(`Successfully purchased ${selectedProduct.qty}x ${selectedProduct.name}!`);
-             
-             saveUserDataToFirebase();
-             syncDomBalances();
-             switchSubTab('myplanes');
-         } else {
-             alert("Insufficient USDT Balance inside Brokerage Wallet!");
-         }
-     }
+        let finalCost = selectedProduct.pricePerUnit * selectedProduct.qty;
+        
+        if (appState.rechargeUsdt >= finalCost) {
+            appState.rechargeUsdt -= finalCost; 
+            appState.baseHourlySpeed += (selectedProduct.speedPerUnit * selectedProduct.qty);
+            
+            if (!appState.purchasedPlanes) appState.purchasedPlanes = [];
+            
+            appState.purchasedPlanes.push({
+                name: selectedProduct.name,
+                qty: selectedProduct.qty,
+                pricePaid: finalCost.toFixed(2)
+            });
+            
+            closeModal('purchase-modal');
+            alert(`Successfully purchased ${selectedProduct.qty}x ${selectedProduct.name}!`);
+            
+            saveUserDataToFirebase();
+            syncDomBalances();
+            switchSubTab('myplanes');
+        } else {
+            alert("Insufficient USDT Balance inside Recharge Wallet!");
+        }
+    }
 
      function switchTab(tabId, element) {
          const tabs = document.querySelectorAll('.tab-content');
