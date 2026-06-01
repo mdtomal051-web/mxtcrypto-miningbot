@@ -1140,7 +1140,7 @@
          </div>
          <div class="detail-row" style="margin-bottom:12px;">
              <span>Current Price Rate:</span>
-             <span style="color:#ccff00; font-weight:bold;">1 MXT = 0.001 USDT</span>
+             <span style="color:#ccff00; font-weight:bold;">1 MXT = 0.0001 USDT</span>
          </div>
 
          <label style="font-size:12px; color:#848e9c;">Amount of MXT to Convert:</label>
@@ -1168,7 +1168,7 @@
          <div class="detail-row"><span>Daily Output</span><span id="modal-daily-output" class="detail-val-white">0.01 MXT</span></div>
          <div class="modal-divider"></div>
          <div class="detail-row"><span>Price</span><span id="modal-package-price" class="detail-val-white">16.00 USDT</span></div>
-         <div class="modal-divider"></div>
+         <div class="divider"></div>
          <div class="detail-row"><span>Available balance</span><span id="modal-available-balance" style="color:#ccff00; font-weight:bold;">0.000000 USDT</span></div>
          <div class="modal-divider"></div>
          <div class="qty-container">
@@ -1299,7 +1299,7 @@
          maxSessionTime: 86400,  
          accumulatedPendingToken: 0.0,
          purchasedPlanes: [],
-         mxtPriceRate: 0.05,
+         mxtPriceRate: 0.0001, // এখানে রেট পরিবর্তন করা হয়েছে: 1 MXT = 0.0001 USDT
          lastSavedTime: Date.now(),
          // টাস্ক কমপ্লিশন ট্র্যাকার
          completedTasks: {
@@ -1420,6 +1420,9 @@
              
              if (data && data.state) {
                  appState = data.state;
+                 // যদি পুরানো ডেটাতে অন্য mxtPriceRate থাকে, তা আপডেট করে নেওয়া হচ্ছে
+                 appState.mxtPriceRate = 0.0001;
+                 
                  if(!appState.completedTasks) {
                      appState.completedTasks = { task3ref: false, milestone10: false, milestone20: false, milestone40: false, milestone80: false, milestone160: false };
                  }
